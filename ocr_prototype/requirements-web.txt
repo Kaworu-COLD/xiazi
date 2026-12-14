@@ -1,0 +1,7 @@
+-r requirements.txt
+# Preserve simplified/traditional Chinese dictionary search on Linux.
+opencc-python-reimplemented==0.1.7
+# Huawei Cloud service association (ICT Innovation Contest Track 1).
+# Both are optional at runtime: cloud_store degrades to no-op if unset.
+PyMySQL==1.1.1
+redis==5.2.1

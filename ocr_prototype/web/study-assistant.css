@@ -1,0 +1,54 @@
+.study-assistant { margin:0 0 24px; border:1px solid #cbdcda; border-radius:12px; background:#fff; overflow:hidden; }
+.study-assistant > summary { display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; list-style:none; }
+.study-assistant > summary::-webkit-details-marker { display:none; }
+.study-assistant > summary::after { content:'展开 ＋'; font-size:12px; color:var(--teal); white-space:nowrap; }
+.study-assistant[open] > summary::after { content:'收起 −'; }
+.study-ai-icon { display:grid; place-items:center; width:36px; height:36px; flex:none; border-radius:10px; background:#edf5f3; color:var(--teal); font:22px Georgia,"Songti SC",serif; }
+.study-assistant summary strong { display:block; font-size:16px; font-weight:600; }
+.study-assistant summary small { display:block; margin-top:3px; font-size:12px; color:var(--muted); }
+.study-ai-badge { margin-left:auto; font-size:11px; color:var(--teal); background:#edf5f3; border-radius:12px; padding:4px 8px; }
+.study-ai-body { border-top:1px solid #e4edeb; padding:18px 20px 20px; }
+.study-ai-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.study-ai-modes { display:flex; gap:4px; padding:3px; background:#f0f5f4; border-radius:8px; }
+.study-ai-modes button { border:0; border-radius:6px; background:transparent; padding:7px 16px; min-height:36px; font-size:13px; }
+.study-ai-modes button[aria-pressed="true"] { background:white; color:var(--teal); box-shadow:0 1px 4px #182f2520; font-weight:600; }
+.study-ai-text { border:0; background:transparent; font-size:12px; color:var(--muted); padding:5px; }
+.study-ai-label { display:block; margin:16px 0 8px; font-size:14px; font-weight:600; }
+#studyAIQuestion { display:block; width:100%; min-width:0; padding:12px; font-family:inherit; font-size:14px; line-height:1.7; resize:vertical; min-height:80px; max-height:220px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:#fcfdfd; }
+#studyAIQuestion::placeholder { color:#76828a; }
+.study-ai-prompts { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.study-ai-prompts button { padding:5px 10px; min-height:32px; border-radius:16px; font-size:12px; background:#f7f9f8; }
+.study-ai-submit { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:16px; }
+.study-ai-submit p { flex:1; font-size:11px; }
+.study-ai-submit button { flex:none; border-radius:7px; font-size:13px; }
+#studyAIStatus:empty { display:none; }
+#studyAIStatus { margin-top:12px; color:var(--teal); }
+.study-ai-context { display:flex; align-items:center; gap:6px; margin-top:10px; font-size:12px; color:var(--teal); }
+.study-ai-context button { border:0; min-height:28px; padding:2px 8px; background:transparent; }
+.study-ai-conversation { margin-top:18px; max-height:540px; overflow-y:auto; overscroll-behavior:contain; padding-right:6px; scrollbar-width:thin; }
+.study-ai-turn { padding:18px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+.study-ai-turn h3 { font-size:14px; color:var(--teal); margin-bottom:12px; line-height:1.7; }
+.study-ai-paragraph { font-size:14px; line-height:1.9; margin:10px 0; white-space:pre-wrap; }
+.study-ai-ref { border:0; background:#edf5f3; color:var(--teal); padding:1px 5px; min-height:24px; border-radius:4px; font-size:12px; }
+.study-ai-story-note { border-left:2px solid #bda76a; background:#faf8f0; padding:8px 10px; font-size:12px; line-height:1.7; color:#6c603d; }
+.study-ai-sources { margin-top:12px; font-size:12px; }
+.study-ai-sources > summary { cursor:pointer; color:var(--teal); padding:6px 0; }
+.study-ai-source { margin:12px 0; padding:12px; border:1px solid #e3e9e7; border-radius:6px; background:#f8faf9; }
+.study-ai-source > a { display:block; font-size:12px; line-height:1.7; margin-bottom:6px; }
+.study-ai-source blockquote { margin:8px 0 12px; padding-left:10px; border-left:2px solid #b7cfca; line-height:1.9; color:#465852; }
+.study-ai-source .muted { font-size:11px; }
+.study-ai-footnote { color:var(--muted); font-size:11px; margin-top:12px; }
+@media(max-width:600px) {
+  .study-assistant > summary { padding:14px 12px; gap:8px; }
+  .study-ai-body { padding:14px 12px; }
+  .study-ai-badge { font-size:10px; padding:3px 5px; }
+  .study-assistant > summary::after { font-size:11px; }
+  .study-ai-submit { flex-wrap:wrap; }
+  .study-ai-submit p { flex-basis:100%; }
+  .study-ai-submit button { flex:1; }
+  .study-ai-conversation { max-height:460px; }
+}
+@media(max-width:360px) {
+  .study-ai-badge { display:none; }
+  .study-assistant summary small { white-space:nowrap; }
+}

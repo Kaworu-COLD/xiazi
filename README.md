@@ -1,10 +1,10 @@
-# Xiazi Source Candidate
+# 夏字有据 · Xiazi
 
-This folder contains an application-source candidate for the Xiazi Tangut OCR and research project. It intentionally excludes trained models, dictionaries, source scans, study-content data, photos, deployment state, credentials, and user data.
+Application source for the Xiazi Tangut OCR and research project (夏字有据：西夏文识别与研学应用). It intentionally excludes trained models, dictionaries, source scans, study-content data, photos, deployment state, credentials, and user data.
 
 ## Publication status
 
-The original source-code candidate is prepared under the MIT License in `LICENSE`. Before publication, the project team must confirm the copyright holders can grant these rights. Dictionary, image, model, and study-content redistribution rights are still being reviewed and those assets remain excluded. Do not publish until `OPEN_SOURCE_READINESS.md` is resolved.
+The source is being stored in the private GitHub repository `Kaworu-COLD/xiazi`. This is a source upload, not a live website deployment or a complete recovery backup. The proposed MIT License in `LICENSE` still requires confirmation from the copyright holders before a public release. Dictionary, image, model, and study-content redistribution rights are still being reviewed and those assets remain excluded. See `OPEN_SOURCE_READINESS.md` before making the repository public.
 
 ## Contents
 

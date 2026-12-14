@@ -13,10 +13,10 @@ This source copy has a proposed MIT license for original code, but the project t
 - Replace this candidate README with installation steps that use only assets the project is authorized to redistribute.
 - Run the release audit on the exact archive or repository commit. Confirm there are no secrets, local paths, cloud state, database backups, user data, or unlicensed files.
 - Revoke and rotate the MaaS API credential present in the private root `.env`; treat it as exposed. The candidate excludes the file, but that does not revoke the credential.
-- Create a public GitHub repository after the owner authenticates and confirms the final repository name. This environment currently has no GitHub CLI authentication or remote URL.
+- Keep the GitHub repository private until the copyright, licensing, and credential-rotation items above are resolved. The owner has authenticated GitHub CLI for the private repository `Kaworu-COLD/xiazi`.
 
 ## Known exclusions
 
 The candidate omits `.env`, `.deploy-creds.env`, `.auto-deploy/`, `.tmp/`, private keys, Terraform state, deployment logs, the RDS `.qp` backup, generated model and retrieval files, all `outputs/` content, dictionary JSON, source scans, evaluation photographs, study-content JSON, and heritage photographs.
 
-The root project directory has no Git metadata or root project license. This folder is an initialized local Git repository with its candidate files staged on `main`; it has no commit or remote yet. This is not a public release.
+The root project directory has no Git metadata or root project license. This source folder is a separate Git repository on `main`, with the remote `https://github.com/Kaworu-COLD/xiazi.git`. This is not a public release.

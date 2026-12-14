@@ -13,6 +13,9 @@ terraform.tfvars.json
 outputs/
 artifacts/
 __pycache__/
+.venv/
+venv/
+work/
 *.py[cod]
 *.db
 *.sqlite*

@@ -1,22 +1,18 @@
-# Open Source Release Readiness
+# 公开发布范围
 
-## Current decision
+2026-12-15：按仓库所有者要求，将 `Kaworu-COLD/xiazi` 的应用源码以 MIT 许可证公开。第三方组件保留各自许可证；本次发布不声明对模型、字典或其他外部素材具有再分发权。
 
-This source copy has a proposed MIT license for original code, but the project team must verify the copyright holders before publication. Redistribution rights have not been confirmed for all dictionaries, scanned pages, glyph crops, study content, photos, and trained model artifacts.
+## 已排除的内容
 
-## Before publishing
+`.env`、云端访问密钥、SSH 私钥、Terraform 状态、部署日志、数据库物理备份、用户图片和纠错数据，以及全部 `outputs/`、模型权重、字典 JSON、扫描件、评测照片、研学内容 JSON、字体文件和文化遗产照片均不包含在本仓库内。
 
-- Confirm every contributor/copyright holder agrees to the MIT license in `LICENSE`; update its copyright line if needed.
-- Review contributor ownership and obtain permission from each copyright holder.
-- Resolve redistribution terms for each data source, dictionary, scan, glyph crop, photo, model, and font. Keep a source-to-license inventory.
-- Confirm the Lucide icon notice is retained and review the license of each dependency and asset included in the public repository.
-- Replace this candidate README with installation steps that use only assets the project is authorized to redistribute.
-- Run the release audit on the exact archive or repository commit. Confirm there are no secrets, local paths, cloud state, database backups, user data, or unlicensed files.
-- Revoke and rotate the MaaS API credential present in the private root `.env`; treat it as exposed. The candidate excludes the file, but that does not revoke the credential.
-- Keep the GitHub repository private until the copyright, licensing, and credential-rotation items above are resolved. The owner has authenticated GitHub CLI for the private repository `Kaworu-COLD/xiazi`.
+完整 OCR 功能仍需按 `DATA_AND_ASSET_SETUP.md` 配置合法取得的私有模型与数据。公开源码不等于网站已部署，也不等于已满足比赛的云上演示要求。
 
-## Known exclusions
+## 后续发布要求
 
-The candidate omits `.env`, `.deploy-creds.env`, `.auto-deploy/`, `.tmp/`, private keys, Terraform state, deployment logs, the RDS `.qp` backup, generated model and retrieval files, all `outputs/` content, dictionary JSON, source scans, evaluation photographs, study-content JSON, and heritage photographs.
+- 新增代码须有权以项目许可证发布，并保留第三方声明。
+- 新增数据、模型、图片或字体之前，记录来源、作者、许可或书面授权、署名要求和再分发范围；许可不明的内容继续排除。
+- 每次发布前运行 `python scripts/release_audit.py`，同时检查 Git 历史，避免密钥或用户数据进入仓库。
+- 已经暴露过的密钥必须在其服务端撤销或轮换；排除文件不能代替撤销密钥。
 
-The root project directory has no Git metadata or root project license. This source folder is a separate Git repository on `main`, with the remote `https://github.com/Kaworu-COLD/xiazi.git`. This is not a public release.
+Lucide 图标声明保存在 `ocr_prototype/web/LUCIDE-LICENSE.txt`。Python 依赖仅通过依赖清单引用；分发包含这些依赖的应用时，需另行遵守对应许可证。

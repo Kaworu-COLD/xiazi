@@ -1,10 +1,12 @@
 # 夏字有据 · Xiazi
 
-Application source for the Xiazi Tangut OCR and research project (夏字有据：西夏文识别与研学应用). It intentionally excludes trained models, dictionaries, source scans, study-content data, photos, deployment state, credentials, and user data.
+夏字有据是西夏文识别与研学应用。本仓库公开 Python 后端、网页界面及相关测试代码，提供字词检索、图像识读候选、来源查证与研学交互的实现。
 
-## Publication status
+## 开源范围与许可证
 
-The source is being stored in the private GitHub repository `Kaworu-COLD/xiazi`. This is a source upload, not a live website deployment or a complete recovery backup. The proposed MIT License in `LICENSE` still requires confirmation from the copyright holders before a public release. Dictionary, image, model, and study-content redistribution rights are still being reviewed and those assets remain excluded. See `OPEN_SOURCE_READINESS.md` before making the repository public.
+原创应用代码采用 [MIT License](LICENSE)。第三方图标声明见 [NOTICE-THIRD-PARTY.md](NOTICE-THIRD-PARTY.md)。仓库地址：https://github.com/Kaworu-COLD/xiazi 。
+
+本次只公开源码，不包含模型权重、词典、扫描页、研学内容数据、照片、云端部署状态、密钥和用户数据。这些素材的再分发许可尚未确认，不能随源码发布。克隆仓库后，需另行提供合法取得的模型和数据才能运行完整识别流程；本仓库不提供已验证的在线 Demo 或完整恢复备份。
 
 ## Contents
 
@@ -15,7 +17,7 @@ The source is being stored in the private GitHub repository `Kaworu-COLD/xiazi`.
 - `.env.example`: blank configuration template
 - `NOTICE-THIRD-PARTY.md`: retained third-party notice for Lucide icons
 
-This source-only candidate does not include the data and model assets required for full OCR operation. See `DATA_AND_ASSET_SETUP.md` before attempting to run it.
+See [DATA_AND_ASSET_SETUP.md](DATA_AND_ASSET_SETUP.md) for the required private assets and [DEPLOYMENT.md](DEPLOYMENT.md) for setup and deployment guidance.
 
 Run the included source-level Python tests with:
 
@@ -27,6 +29,15 @@ These tests cover configuration and service helpers. Full OCR tests require the 
 
 ## Local setup
 
-Create a private `.env` file from `.env.example`, provide authorized model/data assets outside this candidate, and follow the project's deployment setup. Do not add credentials or restricted datasets to Git.
+使用 Python 3.11 或 3.12，创建虚拟环境后安装依赖：
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r ocr_prototype/requirements-web.txt
+```
+
+按部署指南单独配置服务器环境变量。`.env.example` 仅为配置参考，程序不会自动读取 `.env`。不要将密钥或受限数据提交到 Git。
 
 The application currently expects runtime data under `outputs/` and model artifacts under `ocr_prototype/artifacts/`; these are intentionally absent here.
